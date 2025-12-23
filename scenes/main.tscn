@@ -1,0 +1,54 @@
+[gd_scene load_steps=9 format=3 uid="uid://caw1cpoc1igqf"]
+
+[ext_resource type="Script" uid="uid://c5gryhf0ev7ui" path="res://scripts/Ball.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://btyh0ji0lolua" path="res://scripts/RingManager.gd" id="1_jyhfs"]
+[ext_resource type="Shader" uid="uid://dnigx2xqgvc8u" path="res://ball1.gdshader" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://ff6h36r536wg" path="res://scenes/ring1.tscn" id="2_tbgi4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1bvp3"]
+radius = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lquwl"]
+shader = ExtResource("2_h2yge")
+
+[sub_resource type="Animation" id="Animation_0xm2m"]
+resource_name = "squash"
+length = 0.8
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h2yge"]
+_data = {
+&"squash": SubResource("Animation_0xm2m")
+}
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_jyhfs")
+ring_scene = ExtResource("2_tbgi4")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="ball1" type="CharacterBody2D" parent="." groups=["Ball"]]
+scale = Vector2(10, 10)
+script = ExtResource("1_0xm2m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ball1"]
+shape = SubResource("CircleShape2D_1bvp3")
+
+[node name="Sprite2D" type="Sprite2D" parent="ball1"]
+
+[node name="ColorRect" type="ColorRect" parent="ball1/Sprite2D"]
+material = SubResource("ShaderMaterial_lquwl")
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 1.0
+offset_bottom = 1.0
+metadata/_edit_use_anchors_ = true
+
+[node name="VanishSound" type="AudioStreamPlayer2D" parent="ball1"]
+
+[node name="BounceSound" type="AudioStreamPlayer2D" parent="ball1"]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ball1"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_h2yge")
+}

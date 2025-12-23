@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://plwti4v7vn7f"]
+
+[ext_resource type="Script" uid="uid://c5gryhf0ev7ui" path="res://scripts/Ball.gd" id="1_5jjlg"]
+[ext_resource type="Shader" uid="uid://dnigx2xqgvc8u" path="res://ball1.gdshader" id="2_h7af1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1bvp3"]
+radius = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lquwl"]
+shader = ExtResource("2_h7af1")
+
+[sub_resource type="Animation" id="Animation_0xm2m"]
+resource_name = "squash"
+length = 0.8
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h2yge"]
+_data = {
+&"squash": SubResource("Animation_0xm2m")
+}
+
+[node name="ball1" type="CharacterBody2D" groups=["Ball"]]
+scale = Vector2(10, 10)
+script = ExtResource("1_5jjlg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1bvp3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Sprite2D"]
+material = SubResource("ShaderMaterial_lquwl")
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 1.0
+offset_bottom = 1.0
+metadata/_edit_use_anchors_ = true
+
+[node name="VanishSound" type="AudioStreamPlayer2D" parent="."]
+
+[node name="BounceSound" type="AudioStreamPlayer2D" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_h2yge")
+}
